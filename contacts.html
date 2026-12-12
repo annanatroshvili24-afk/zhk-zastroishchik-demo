@@ -7,17 +7,17 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html">ЖК «Название»<small>ЗАСТРОЙЩИК [НАЗВАНИЕ]</small></a>
+    <a class="logo" href="index.html">ЖК «Название» <span>[Застройщик]</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="about.html">О проекте</a>
-      <a href="plans.html">Планировки</a>
+      <a href="plans.html">Планировки и цены</a>
       <a href="progress.html">Строительство</a>
       <a href="contacts.html" aria-current="page">Контакты</a>
     </nav>
@@ -26,30 +26,35 @@
 </header>
 
 <main>
-  <div class="wrap ph">
-    <p class="eyebrow">Контакты</p>
-    <h1>Приезжайте в офис продаж</h1>
-    <p>Ответим на вопросы по квартирам, ипотеке и срокам. Запись на показ занимает около часа.</p>
-  </div>
-
-  <section style="padding-top:0">
-    <div class="wrap contact-grid">
-      <dl>
-        <div><dt>Отдел продаж</dt><dd><a href="tel:+70000000000">[телефон]</a></dd></div>
-        <div><dt>Почта</dt><dd><a href="mailto:[почта]">[почта]</a></dd></div>
-        <div><dt>Адрес офиса</dt><dd>[город, улица, дом]</dd></div>
-        <div><dt>Часы работы</dt><dd>[дни и время]</dd></div>
-      </dl>
-      <div class="mapbox" role="img" aria-label="Схема: офис продаж рядом с жилым комплексом">
-        <svg viewBox="0 0 420 340" aria-hidden="true">
-          <rect width="420" height="340" fill="#E7DECB"/>
-          <path d="M0 230 Q140 200 220 240 T420 210" fill="none" stroke="#D6CDB8" stroke-width="18"/>
-          <path d="M120 0 L140 340" fill="none" stroke="#D6CDB8" stroke-width="12"/>
-          <rect x="250" y="70" width="100" height="90" fill="#17213A"/>
-          <rect x="60" y="90" width="70" height="60" fill="#A9B8A3"/>
-          <circle cx="300" cy="200" r="10" fill="#B8703F"/>
-          <text x="318" y="205" font-family="Manrope,sans-serif" font-size="14" fill="#17213A">Офис продаж</text>
-          <text x="262" y="180" font-family="Manrope,sans-serif" font-size="13" fill="#6B6657">ЖК</text>
+  <section class="dark" style="padding-bottom:clamp(60px,8vw,120px)">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <p class="label" style="color:#AEB8D0">Контакты</p>
+        <h1 class="sec-title" style="font-size:clamp(46px,7vw,112px);max-width:10ch;font-weight:300">Приходите в офис продаж</h1>
+        <dl class="contacts-list">
+          <div><dt>Отдел продаж</dt><dd><a href="tel:+70000000000">[телефон]</a></dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:[почта]">[почта]</a></dd></div>
+          <div><dt>Адрес офиса</dt><dd>[город, улица, дом]</dd></div>
+          <div><dt>Часы работы</dt><dd>[дни и время]</dd></div>
+        </dl>
+      </div>
+      <div class="site-plan" role="img" aria-label="Схема: офис продаж рядом с жилым комплексом" style="margin-top:12px">
+        <svg viewBox="0 0 480 380" aria-hidden="true">
+          <g fill="none" stroke="#C9CDD3" stroke-width="1">
+            <path d="M0 60h480M0 130h480M0 200h480M0 270h480M0 340h480"/>
+            <path d="M80 0v380M160 0v380M240 0v380M320 0v380M400 0v380"/>
+          </g>
+          <path d="M0 220 Q160 190 260 240 T480 210" fill="none" stroke="#1D3A7A" stroke-width="10" opacity=".18"/>
+          <g fill="none" stroke="#0E1116" stroke-width="2">
+            <rect x="110" y="90" width="150" height="110"/>
+            <rect x="290" y="120" width="120" height="90"/>
+          </g>
+          <rect x="300" y="250" width="90" height="60" fill="#E0643A"/>
+          <g font-family="Onest,sans-serif" font-size="14" fill="#1D3A7A">
+            <text x="185" y="82" text-anchor="middle">ЖК</text>
+            <text x="350" y="112" text-anchor="middle">Офис продаж</text>
+            <text x="345" y="330" text-anchor="middle">Вход</text>
+          </g>
         </svg>
       </div>
     </div>

@@ -1,138 +1,149 @@
+/* Концепция: язык архитектурного чертежа. Тонкие линии, размерные линии, сетка листа. */
 :root{
-  --paper:#F3EEE3;
-  --sand:#E7DECB;
-  --night:#17213A;
-  --copper:#B8703F;
-  --sage:#A9B8A3;
-  --muted:#6B6657;
-  --line:#D6CDB8;
-  --pad:clamp(18px,5vw,72px);
+  --paper:#EEF0F3;
+  --white:#F8F9FB;
+  --blue:#1D3A7A;
+  --ink:#0E1116;
+  --grey:#5C6470;
+  --concrete:#C9CDD3;
+  --rule:rgba(29,58,122,.2);
+  --accent:#E0643A;
+  --pad:clamp(20px,5vw,80px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--night);font-family:"Manrope",system-ui,sans-serif;font-weight:400;line-height:1.65;font-size:17px}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Onest",system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:300;line-height:1.02;letter-spacing:-.035em;margin:0}
 p{margin:0 0 1em}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
-img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.muted{color:var(--grey)}
 
-/* header */
-.top{position:sticky;top:0;z-index:20;background:rgba(243,238,227,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
-.logo{font-family:"Cormorant Garamond",serif;font-size:24px;text-decoration:none;font-weight:600}
-.logo small{display:block;font-family:"Manrope",sans-serif;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:500}
-.nav{display:flex;gap:26px;font-size:15px}
-.nav a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:1px solid transparent}
-.nav a:hover,.nav a[aria-current="page"]{color:var(--night);border-color:var(--copper)}
-.phone{font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+/* шапка */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{text-decoration:none;font-weight:500;font-size:16px;letter-spacing:-.01em}
+.logo span{font-weight:300;color:var(--grey)}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{text-decoration:none;color:var(--grey)}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--blue)}
+.phone{font-size:15px;text-decoration:none;color:var(--blue);font-weight:500;white-space:nowrap}
 
-/* buttons */
-.btn{display:inline-block;padding:15px 28px;background:var(--night);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
-.btn:hover{background:var(--copper)}
-.btn-ghost{display:inline-block;padding:14px 0;color:var(--night);text-decoration:none;font-weight:600;font-size:15px;border-bottom:1px solid var(--copper)}
+/* кнопки */
+.btn{display:inline-block;padding:16px 28px;background:var(--blue);color:var(--white);text-decoration:none;font-size:15px;font-weight:500}
+.btn:hover{background:var(--ink)}
+.link{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px;font-size:15px}
 
-/* page header (inner pages) */
-.ph{padding:clamp(56px,9vw,120px) 0 clamp(36px,5vw,60px)}
-.ph .eyebrow{font-size:13px;letter-spacing:.14em;color:var(--copper);font-weight:600;text-transform:uppercase;margin-bottom:18px}
-.ph h1{font-size:clamp(44px,7vw,92px);max-width:14ch}
-.ph p{max-width:52ch;margin:24px 0 0;font-size:19px;color:var(--muted)}
+/* размерная линия: элемент чертежа, показывает величину */
+.dim{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--blue);letter-spacing:.02em}
+.dim::before,.dim::after{content:"";flex:1;height:1px;background:var(--blue);position:relative}
+.dim::before{background:linear-gradient(var(--blue),var(--blue)) left center/1px 9px no-repeat,var(--blue)}
+.dim::after{background:linear-gradient(var(--blue),var(--blue)) right center/1px 9px no-repeat,var(--blue)}
 
-/* sections */
-section{padding:clamp(60px,9vw,120px) 0}
-.alt{background:var(--sand)}
-.dark{background:var(--night);color:var(--paper)}
-.dark .muted{color:#B9B5A6}
-.sec-title{font-size:clamp(34px,4.6vw,58px);max-width:18ch}
-.muted{color:var(--muted)}
+/* заголовок раздела: метка-сноска, без капса */
+.label{font-size:14px;color:var(--blue);margin-bottom:18px}
+.sec-title{font-size:clamp(38px,5.2vw,76px);max-width:16ch}
 
-/* home hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(48px,8vw,110px) 0 clamp(60px,8vw,100px)}
-.hero h1{font-size:clamp(50px,8vw,112px);font-weight:400}
-.hero h1 em{font-style:italic;color:var(--copper)}
-.hero p{font-size:19px;color:var(--muted);max-width:44ch;margin:28px 0 36px}
-.hero .actions{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.hero svg{width:100%;height:auto}
+section{padding:clamp(72px,10vw,140px) 0}
+.rule-top{border-top:1px solid var(--rule)}
+.dark{background:var(--blue);color:var(--white)}
+.dark .muted{color:#AEB8D0}
 
-/* facts strip */
-.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.strip div{padding:30px 24px 30px 0}
-.strip div+div{padding-left:24px;border-left:1px solid var(--line)}
-.strip b{display:block;font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:500;line-height:1}
-.strip span{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+/* главный экран: фото на весь экран, текст внизу */
+.hero{position:relative;min-height:clamp(560px,92vh,880px);color:var(--white);display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(.25) contrast(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(14,17,22,.38)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(52px,9vw,144px);max-width:11ch;font-weight:300}
+.hero p{max-width:44ch;margin:28px 0 36px;font-size:19px;color:#E4E8F0}
+.hero .label{color:#C9D3EA}
 
-/* cards */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:56px}
-.card h3{font-size:30px;margin-bottom:12px}
-.card p{color:var(--muted);margin:0}
-.card svg{margin-bottom:24px}
+/* полоса с цифрами */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule)}
+.facts div{padding:36px 28px 36px 0}
+.facts div+div{padding-left:28px;border-left:1px solid var(--rule)}
+.facts b{display:block;font-size:clamp(34px,4vw,56px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.facts span{display:block;margin-top:12px;font-size:14px;color:var(--grey)}
 
-/* about */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,100px);align-items:start}
-.split p{color:var(--muted);font-size:18px}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:grid;grid-template-columns:1fr auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
-.list li span:last-child{color:var(--muted);text-align:right}
+/* концепция: текст слева, чертеж справа */
+.two{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px);align-items:start}
+.two p{color:var(--grey);font-size:18px;max-width:52ch}
+.spec{margin:40px 0 0;padding:0;list-style:none}
+.spec li{display:grid;grid-template-columns:1fr auto;gap:24px;padding:18px 0;border-top:1px solid var(--rule);font-size:16px}
+.spec li span:last-child{color:var(--grey);text-align:right}
 
-/* plans */
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px}
-.filters button{font:inherit;font-size:15px;padding:11px 20px;border:1px solid var(--night);background:transparent;color:var(--night);cursor:pointer;border-radius:999px}
-.filters button[aria-pressed="true"]{background:var(--night);color:var(--paper)}
-.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.plan{background:#FBF9F4;border:1px solid var(--line);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+/* фото с подписью */
+.photo{margin:0}
+.photo img{width:100%;height:clamp(340px,52vw,640px);object-fit:cover;filter:grayscale(.2) contrast(1.03)}
+.photo figcaption{margin-top:12px}
+
+/* планировки */
+.filters{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--blue);width:max-content;max-width:100%;margin-bottom:56px}
+.filters button{font:inherit;font-size:15px;padding:12px 22px;border:0;background:transparent;color:var(--blue);cursor:pointer;border-right:1px solid var(--blue)}
+.filters button:last-child{border-right:0}
+.filters button[aria-pressed="true"]{background:var(--blue);color:var(--white)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.plan{background:var(--paper);padding:28px;display:flex;flex-direction:column}
 .plan[hidden]{display:none}
-.plan h3{font-size:34px;margin-bottom:10px}
-.plan dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px}
-.plan dt{color:var(--muted)}
-.plan dd{margin:0;font-weight:600}
-.plan .price{font-family:"Cormorant Garamond",serif;font-size:34px;margin-top:22px}
-.tag{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--sage);color:var(--night);margin-bottom:14px}
-.tag.hold{background:var(--sand)}
-.tag.sold{background:#D9D6CE;color:var(--muted)}
-.plan.is-sold{opacity:.6}
+.plan svg{width:100%;height:auto;margin-bottom:24px}
+.plan h3{font-size:30px;margin-bottom:6px}
+.plan .meta{font-size:14px;color:var(--grey);margin-bottom:20px}
+.plan .price{margin-top:auto;font-size:22px;font-weight:400;color:var(--blue);padding-top:20px;border-top:1px solid var(--rule)}
+.plan .status{font-size:13px;color:var(--grey);margin-bottom:6px}
+.plan.is-sold{color:var(--grey)}
+.plan.is-sold .price{color:var(--grey)}
 
-/* progress */
-.timeline{position:relative;margin-top:60px;padding-left:40px}
-.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.stage{position:relative;padding:0 0 56px}
-.stage::before{content:"";position:absolute;left:-40px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
-.stage.done::before{background:var(--night);border-color:var(--night)}
-.stage.now::before{background:var(--copper);border-color:var(--copper);box-shadow:0 0 0 6px rgba(184,112,63,.18)}
-.stage h3{font-size:36px;margin-bottom:8px}
-.stage .when{font-size:14px;color:var(--copper);font-weight:600;margin-bottom:10px}
-.stage p{color:var(--muted);max-width:54ch;margin:0}
-.bar{margin-top:20px;height:8px;background:var(--line);max-width:420px}
-.bar i{display:block;height:100%;width:62%;background:var(--copper)}
+/* ход строительства: диаграмма Ганта по кварталам */
+.gantt{margin-top:64px;display:grid;grid-template-columns:260px repeat(8,1fr);font-size:14px}
+.gantt .q{padding:0 0 14px 0;color:var(--grey);border-bottom:1px solid var(--ink)}
+.gantt .row{display:contents}
+.gantt .name{padding:22px 24px 22px 0;border-bottom:1px solid var(--rule);font-size:17px;font-weight:400}
+.gantt .track{grid-column:2 / span 8;position:relative;border-bottom:1px solid var(--rule)}
+.gantt .track i{position:absolute;top:50%;height:14px;margin-top:-7px;background:var(--ink)}
+.gantt .track i.now{background:var(--accent)}
+.gantt .track i.todo{background:transparent;border:1px solid var(--blue)}
+.gantt .track em{position:absolute;top:50%;margin-top:-10px;font-style:normal;font-size:13px;color:var(--grey)}
+.legend{display:flex;gap:28px;margin-top:24px;font-size:14px;color:var(--grey)}
+.legend span{display:inline-flex;align-items:center;gap:10px}
+.legend i{width:22px;height:8px;display:inline-block}
 
-/* contacts */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,100px)}
-.contact-grid dl{margin:0}
-.contact-grid dl div{padding:22px 0;border-bottom:1px solid var(--line)}
-.contact-grid dt{font-size:14px;color:var(--muted)}
-.contact-grid dd{margin:6px 0 0;font-family:"Cormorant Garamond",serif;font-size:32px}
-.contact-grid dd a{text-decoration:none;border-bottom:1px solid var(--copper)}
-.mapbox{background:var(--sand);min-height:380px;display:flex;align-items:center;justify-content:center;position:relative}
-.mapbox svg{width:100%;height:auto}
+/* контакты */
+.contacts-list{display:grid;gap:0;margin-top:48px}
+.contacts-list div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-top:1px solid rgba(248,249,251,.22);align-items:baseline}
+.contacts-list dt{font-size:14px;color:#AEB8D0}
+.contacts-list dd{margin:0;font-size:clamp(24px,3vw,36px);font-weight:300;letter-spacing:-.02em}
+.contacts-list a{text-decoration:none;border-bottom:1px solid rgba(248,249,251,.5)}
+.site-plan{background:var(--white);border:1px solid var(--rule);padding:24px}
+.site-plan svg{width:100%;height:auto}
 
-footer{background:var(--night);color:#A7A394;padding:44px 0;font-size:14px}
+footer{padding:40px 0;font-size:14px;color:var(--grey);border-top:1px solid var(--rule)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{color:var(--paper);text-decoration:none}
+footer a{color:var(--blue)}
 
 @media (prefers-reduced-motion:no-preference){
-  .hero>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-  .hero>*:nth-child(2){animation-delay:.12s}
-  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .hero h1,.hero p,.hero .btn{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .hero p{animation-delay:.12s}.hero .btn{animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 }
 
-@media (max-width:900px){
+@media (max-width:980px){
   .nav{display:none}
-  .hero,.split,.contact-grid{grid-template-columns:1fr}
-  .grid3,.plans{grid-template-columns:1fr}
-  .plan{grid-template-columns:1fr}
-  .strip{grid-template-columns:1fr 1fr}
-  .strip div:nth-child(3){border-left:0;padding-left:0}
-  .strip div:nth-child(n+3){border-top:1px solid var(--line)}
-  .list li{grid-template-columns:1fr}
-  .list li span:last-child{text-align:left}
+  .two{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .gantt{grid-template-columns:1fr}
+  .gantt .q{display:none}
+  .gantt .name{padding-bottom:8px;border-bottom:0}
+  .gantt .track{grid-column:1}
+  .gantt .track{height:30px;margin-bottom:12px;background:linear-gradient(90deg,transparent 0 calc(12.5% - 1px),var(--rule) calc(12.5% - 1px) 12.5%) 0 0/12.5% 100% repeat-x}
+}
+@media (max-width:640px){
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){padding-left:0;border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .plans{grid-template-columns:1fr}
+  .contacts-list div{grid-template-columns:1fr;gap:6px}
+  .spec li{grid-template-columns:1fr}
+  .spec li span:last-child{text-align:left}
 }

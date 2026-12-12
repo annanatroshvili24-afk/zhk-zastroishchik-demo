@@ -7,17 +7,17 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html">ЖК «Название»<small>ЗАСТРОЙЩИК [НАЗВАНИЕ]</small></a>
+    <a class="logo" href="index.html">ЖК «Название» <span>[Застройщик]</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="about.html">О проекте</a>
-      <a href="plans.html">Планировки</a>
+      <a href="plans.html">Планировки и цены</a>
       <a href="progress.html" aria-current="page">Строительство</a>
       <a href="contacts.html">Контакты</a>
     </nav>
@@ -26,53 +26,52 @@
 </header>
 
 <main>
-  <div class="wrap ph">
-    <p class="eyebrow">Ход строительства</p>
-    <h1>Что происходит на стройке сейчас</h1>
-    <p>Обновляем раздел каждый месяц. Фото и видео с объекта, даты и этапы, которые уже закрыты.</p>
-  </div>
-
-  <section style="padding-top:0">
+  <section style="padding-bottom:0">
     <div class="wrap">
-      <div class="bar" role="progressbar" aria-label="Готовность дома" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i></i></div>
-      <p class="muted" style="margin-top:12px">Готовность дома: [62]%. Обновлено [месяц, год].</p>
+      <p class="label">Ход строительства</p>
+      <h1 class="sec-title" style="font-size:clamp(46px,7vw,112px);max-width:12ch;font-weight:300">Где сейчас стройка</h1>
+      <p class="muted" style="font-size:18px;max-width:52ch;margin-top:28px">Обновляем раздел каждый месяц. Готовность дома: [62]%, на [месяц, год].</p>
+    </div>
+  </section>
 
-      <div class="timeline">
-        <div class="stage done">
-          <p class="when">Выполнено</p>
-          <h3>Фундамент</h3>
-          <p>Залит фундамент и закрыта гидроизоляция. Подземная парковка готова к отделке.</p>
+  <section>
+    <div class="wrap">
+      <div class="gantt" role="table" aria-label="График строительства по кварталам">
+        <div class="q" role="columnheader"></div>
+        <div class="q" style="grid-column:2 / span 8;display:grid;grid-template-columns:repeat(8,1fr)" role="row">
+          <span>2026 Q1</span><span>Q2</span><span>Q3</span><span>Q4</span><span>2027 Q1</span><span>Q2</span><span>Q3</span><span>Q4</span>
         </div>
-        <div class="stage done">
-          <p class="when">Выполнено</p>
-          <h3>Подземная часть</h3>
-          <p>Выполнены стены подвала и перекрытие над парковкой.</p>
-        </div>
-        <div class="stage now">
-          <p class="when">Идет сейчас</p>
-          <h3>Каркас домов</h3>
-          <p>Возводим стены и перекрытия первых этажей. Работы идут по графику.</p>
-        </div>
-        <div class="stage">
-          <p class="when">Скоро</p>
-          <h3>Инженерные сети</h3>
-          <p>Водоснабжение, отопление, электричество и вентиляция в квартирах.</p>
-        </div>
-        <div class="stage">
-          <p class="when">[квартал, год]</p>
-          <h3>Отделка и сдача</h3>
-          <p>Чистовая отделка подъездов, благоустройство двора и передача ключей.</p>
-        </div>
+
+        <div class="name" role="rowheader">Фундамент</div>
+        <div class="track" role="cell"><i style="left:0;width:25%;background:var(--ink)"></i></div>
+
+        <div class="name" role="rowheader">Каркас домов</div>
+        <div class="track" role="cell"><i class="now" style="left:12.5%;width:37.5%"></i><em style="left:52%">сейчас, [62]%</em></div>
+
+        <div class="name" role="rowheader">Инженерные сети</div>
+        <div class="track" role="cell"><i class="todo" style="left:37.5%;width:25%"></i></div>
+
+        <div class="name" role="rowheader">Отделка и благоустройство</div>
+        <div class="track" role="cell"><i class="todo" style="left:62.5%;width:25%"></i></div>
+
+        <div class="name" role="rowheader">Передача ключей</div>
+        <div class="track" role="cell"><i class="todo" style="left:87.5%;width:12.5%"></i></div>
+      </div>
+
+      <div class="legend">
+        <span><i style="background:var(--ink)"></i>Выполнено</span>
+        <span><i style="background:var(--accent)"></i>Идет сейчас</span>
+        <span><i style="border:1px solid var(--blue)"></i>По графику</span>
       </div>
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap split">
-      <h2 class="sec-title">Посмотрите стройку лично</h2>
+  <section class="dark">
+    <div class="wrap two" style="align-items:center">
+      <h2 class="sec-title">Посмотрите стройку вживую</h2>
       <div>
-        <p>Организуем экскурсию по объекту с инженером. Покажем, что уже сделано, и ответим на вопросы.</p>
-        <a class="btn" href="contacts.html">Записаться на экскурсию</a>
+        <p class="muted" style="font-size:18px;max-width:46ch">Экскурсия с инженером по объекту. Покажем, что сделано, и ответим на вопросы.</p>
+        <a class="btn" href="contacts.html" style="background:var(--white);color:var(--blue)">Записаться на экскурсию</a>
       </div>
     </div>
   </section>

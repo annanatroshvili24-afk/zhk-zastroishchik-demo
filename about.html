@@ -7,17 +7,17 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html">ЖК «Название»<small>ЗАСТРОЙЩИК [НАЗВАНИЕ]</small></a>
+    <a class="logo" href="index.html">ЖК «Название» <span>[Застройщик]</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="about.html" aria-current="page">О проекте</a>
-      <a href="plans.html">Планировки</a>
+      <a href="plans.html">Планировки и цены</a>
       <a href="progress.html">Строительство</a>
       <a href="contacts.html">Контакты</a>
     </nav>
@@ -26,61 +26,46 @@
 </header>
 
 <main>
-  <div class="wrap ph">
-    <p class="eyebrow">О проекте</p>
-    <h1>Строим дома, в которых хочется остаться</h1>
-    <p>[Застройщик] работает с [год] года. Мы считаем, что хороший дом начинается с двора, подъезда и тихой квартиры, а не с красивой картинки в рекламе.</p>
-  </div>
-
-  <figure style="margin:0">
-    <img src="assets/pexels-11631278.jpg" alt="Фасад жилого дома с балконами и большими окнами" style="width:100%;height:clamp(320px,50vw,560px);object-fit:cover;display:block">
-    <figcaption class="wrap muted" style="font-size:13px;padding-top:10px">Фото: Pexels, бесплатная лицензия. Замените на фото объекта.</figcaption>
-  </figure>
-
-  <section class="alt">
-    <div class="wrap split">
-      <h2 class="sec-title">Как мы думаем о доме</h2>
-      <div>
-        <p>Квартиры планируем так, чтобы в кухне и спальне было светло, а в санузле работала вентиляция. Окна во всех квартирах выходят хотя бы на две стороны.</p>
-        <p>Двор делаем для людей: зелень, детская площадка, скамейки. Машины стоят под землей.</p>
-        <p>Перед сдачей каждую квартиру проверяем вместе с покупателем и показываем, что сделано.</p>
-      </div>
+  <section style="padding-bottom:clamp(40px,6vw,80px)">
+    <div class="wrap">
+      <p class="label">О проекте</p>
+      <h1 class="sec-title" style="font-size:clamp(46px,7vw,112px);max-width:12ch;font-weight:300">Строим дома, в которых удобно жить</h1>
     </div>
   </section>
 
+  <figure class="photo wrap" style="margin:0 auto;padding:0 var(--pad)">
+    <img src="assets/pexels-11631278.jpg" alt="Фасад жилого дома с балконами и большими окнами">
+    <figcaption class="dim" style="max-width:none">Фасад, ряды балконов и окон выровнены по одной сетке</figcaption>
+  </figure>
+
   <section>
-    <div class="wrap split">
+    <div class="wrap two">
       <div>
-        <h2 class="sec-title">Что рядом</h2>
-        <p class="muted" style="margin-top:20px">Все расстояния указаны пешком, по данным карты. Уточняйте актуальность на момент покупки.</p>
+        <p class="label">Принципы</p>
+        <h2 class="sec-title">Что мы проверяем прежде, чем строить</h2>
       </div>
-      <ul class="list">
-        <li><span>Школа</span><span>5 минут</span></li>
-        <li><span>Детский сад</span><span>3 минуты</span></li>
-        <li><span>Поликлиника</span><span>10 минут</span></li>
-        <li><span>Парк</span><span>7 минут</span></li>
-        <li><span>Остановка транспорта</span><span>1 минута</span></li>
+      <ul class="spec" style="margin-top:0">
+        <li><span>Окна во всех квартирах выходят хотя бы на две стороны</span><span>обязательно</span></li>
+        <li><span>Машины стоят под землей, двор отдан людям</span><span>обязательно</span></li>
+        <li><span>Инженерные сети проходят без перегородок в жилой зоне</span><span>проверяем</span></li>
+        <li><span>Каждую квартиру перед сдачей смотрит покупатель вместе с нами</span><span>перед ключами</span></li>
       </ul>
     </div>
   </section>
 
   <section class="dark">
-    <div class="wrap">
-      <h2 class="sec-title">Что входит в квартиру</h2>
-      <div class="grid3">
-        <div class="card">
-          <h3 style="color:var(--paper)">Чистовая отделка</h3>
-          <p class="muted">Стены, полы и потолки готовы к переезду. Санузел с плиткой и сантехникой.</p>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--paper)">Окна и двери</h3>
-          <p class="muted">Пластиковые окна с энергосберегающим стеклопакетом, входная дверь с шумоизоляцией.</p>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--paper)">Общее</h3>
-          <p class="muted">Консьерж, видеонаблюдение, лифт с грузовым режимом, коляски в отдельной комнате.</p>
-        </div>
+    <div class="wrap two">
+      <div>
+        <p class="label" style="color:#AEB8D0">Рядом с домом</p>
+        <h2 class="sec-title">Все нужное в пешей доступности</h2>
       </div>
+      <ul class="spec" style="margin-top:0">
+        <li style="border-color:rgba(248,249,251,.2)"><span>Школа</span><span style="color:#AEB8D0">5 минут</span></li>
+        <li style="border-color:rgba(248,249,251,.2)"><span>Детский сад</span><span style="color:#AEB8D0">3 минуты</span></li>
+        <li style="border-color:rgba(248,249,251,.2)"><span>Поликлиника</span><span style="color:#AEB8D0">10 минут</span></li>
+        <li style="border-color:rgba(248,249,251,.2)"><span>Парк</span><span style="color:#AEB8D0">7 минут</span></li>
+        <li style="border-color:rgba(248,249,251,.2)"><span>Остановка транспорта</span><span style="color:#AEB8D0">1 минута</span></li>
+      </ul>
     </div>
   </section>
 </main>

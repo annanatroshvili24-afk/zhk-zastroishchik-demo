@@ -8,17 +8,17 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html">ЖК «Название»<small>ЗАСТРОЙЩИК [НАЗВАНИЕ]</small></a>
+    <a class="logo" href="index.html">ЖК «Название» <span>[Застройщик]</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="about.html">О проекте</a>
-      <a href="plans.html">Планировки</a>
+      <a href="plans.html">Планировки и цены</a>
       <a href="progress.html">Строительство</a>
       <a href="contacts.html">Контакты</a>
     </nav>
@@ -27,76 +27,67 @@
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <h1>Дом, где <em>удобно</em> жить каждый день</h1>
-      <p>Жилой комплекс из [количество] домов на [район]. Студии, одно- и двухкомнатные квартиры, двор без машин и школа в пяти минутах пешком.</p>
-      <div class="actions">
-        <a class="btn" href="plans.html">Выбрать квартиру</a>
-        <a class="btn-ghost" href="progress.html">Ход строительства</a>
-      </div>
+  <div class="hero">
+    <img src="assets/pexels-18153132.jpg" alt="Современный жилой дом с белым фасадом и большими окнами">
+    <div class="wrap">
+      <p class="label">Жилой комплекс на [район], сдача [квартал, год]</p>
+      <h1>Дом, который строится по чертежу</h1>
+      <p>[количество] домов, студии, одно- и двухкомнатные квартиры. Каждая планировка проверена до последнего сантиметра.</p>
+      <a class="btn" href="plans.html">Смотреть планировки</a>
     </div>
-    <svg viewBox="0 0 520 480" role="img" aria-label="Иллюстрация жилого комплекса">
-      <rect x="0" y="0" width="520" height="480" fill="#E7DECB"/>
-      <circle cx="390" cy="110" r="46" fill="#B8703F"/>
-      <rect x="40" y="170" width="170" height="270" fill="#17213A"/>
-      <rect x="230" y="110" width="110" height="330" fill="#2C3A5C"/>
-      <rect x="360" y="230" width="120" height="210" fill="#A9B8A3"/>
-      <g fill="#F3EEE3" opacity=".85">
-        <rect x="62" y="200" width="28" height="36"/><rect x="104" y="200" width="28" height="36"/><rect x="146" y="200" width="28" height="36"/>
-        <rect x="62" y="262" width="28" height="36"/><rect x="104" y="262" width="28" height="36"/><rect x="146" y="262" width="28" height="36"/>
-        <rect x="62" y="324" width="28" height="36"/><rect x="104" y="324" width="28" height="36"/><rect x="146" y="324" width="28" height="36"/>
-        <rect x="252" y="140" width="24" height="32"/><rect x="290" y="140" width="24" height="32"/>
-        <rect x="252" y="200" width="24" height="32"/><rect x="290" y="200" width="24" height="32"/>
-        <rect x="252" y="260" width="24" height="32"/><rect x="290" y="260" width="24" height="32"/>
-        <rect x="382" y="262" width="24" height="32"/><rect x="420" y="262" width="24" height="32"/>
-        <rect x="382" y="322" width="24" height="32"/><rect x="420" y="322" width="24" height="32"/>
-      </g>
-      <rect x="0" y="440" width="520" height="40" fill="#D6CDB8"/>
-    </svg>
   </div>
 
-  <div class="strip wrap">
+  <div class="wrap facts">
     <div><b>[количество]</b><span>домов в комплексе</span></div>
     <div><b>от [цена] ₽</b><span>за квадратный метр</span></div>
     <div><b>[квартал]</b><span>срок сдачи, [год]</span></div>
-    <div><b>[%]</b><span>квартир уже забронировано</span></div>
+    <div><b>[%]</b><span>квартир забронировано</span></div>
   </div>
 
-  <figure style="margin:0">
-    <img src="assets/pexels-18153132.jpg" alt="Современный жилой дом с белым фасадом и большими окнами" style="width:100%;height:clamp(320px,50vw,560px);object-fit:cover;display:block">
-    <figcaption class="wrap muted" style="font-size:13px;padding-top:10px">Фото: Pexels, бесплатная лицензия. Замените на фото объекта.</figcaption>
-  </figure>
-
   <section>
-    <div class="wrap">
-      <h2 class="sec-title">Три причины выбрать этот дом</h2>
-      <div class="grid3">
-        <div class="card">
-          <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true"><path d="M8 72V30l32-22 32 22v42" fill="none" stroke="#B8703F" stroke-width="3"/><rect x="30" y="46" width="20" height="26" fill="#17213A"/></svg>
-          <h3>Двор без машин</h3>
-          <p>Парковка под землей, а во дворе детская площадка и место, где можно гулять.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="#17213A" stroke-width="3"/><path d="M40 16v24l14 10" fill="none" stroke="#B8703F" stroke-width="3"/></svg>
-          <h3>Школа рядом</h3>
-          <p>Школа и детский сад в пяти минутах пешком. Остановка транспорта у дома.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true"><rect x="12" y="20" width="56" height="44" fill="none" stroke="#17213A" stroke-width="3"/><path d="M12 36h56" stroke="#B8703F" stroke-width="3"/></svg>
-          <h3>Ипотека с банками-партнерами</h3>
-          <p>Поможем подобрать условия. Оформление проходит в одном офисе продаж.</p>
-        </div>
+    <div class="wrap two">
+      <div>
+        <p class="label">Концепция</p>
+        <h2 class="sec-title">Квартира, в которой понятно, где что стоит</h2>
+        <p style="margin-top:28px">Мы рисуем планировку так, как ее увидит жилец: прихожая, кухня и спальня видны сразу, окна выходят на две стороны, мебель встанет без компромиссов.</p>
+        <ul class="spec">
+          <li><span>Площадь однокомнатной</span><span>от 38 м²</span></li>
+          <li><span>Высота потолков</span><span>[высота] м</span></li>
+          <li><span>Окна</span><span>от пола до потолка</span></li>
+          <li><span>Вентиляция</span><span>в каждом санузле</span></li>
+        </ul>
       </div>
+      <figure class="photo" style="margin:0">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Схема однокомнатной квартиры с размерами" style="width:100%;height:auto;background:var(--white);border:1px solid var(--rule)">
+          <g fill="none" stroke="#0E1116" stroke-width="2">
+            <rect x="60" y="50" width="440" height="300"/>
+            <path d="M60 200h180M240 50v150h260"/>
+            <path d="M240 200v150"/>
+          </g>
+          <g fill="none" stroke="#1D3A7A" stroke-width="1">
+            <path d="M60 30h440M60 24v12M500 24v12"/>
+            <path d="M30 50v300M24 50h12M24 350h12"/>
+          </g>
+          <g font-family="Onest,sans-serif" font-size="14" fill="#1D3A7A">
+            <text x="250" y="22" text-anchor="middle">8,4 м</text>
+            <text x="16" y="200" text-anchor="middle" transform="rotate(-90 16 200)">15,6 м</text>
+            <text x="150" y="130" text-anchor="middle" fill="#5C6470">Комната</text>
+            <text x="350" y="130" text-anchor="middle" fill="#5C6470">Кухня</text>
+            <text x="150" y="290" text-anchor="middle" fill="#5C6470">Спальня</text>
+            <text x="360" y="290" text-anchor="middle" fill="#5C6470">Санузел</text>
+          </g>
+        </svg>
+        <figcaption class="muted" style="font-size:13px;margin-top:12px">Схема условная. Точные размеры в договоре.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="dark">
-    <div class="wrap split">
+    <div class="wrap two" style="align-items:center">
       <h2 class="sec-title">Посмотрите квартиру вживую</h2>
       <div>
-        <p class="muted">Покажем шаблон квартиры, двор и подъезд. Запись занимает около часа. Можно приехать с семьей.</p>
-        <a class="btn" href="contacts.html" style="background:var(--copper)">Записаться на показ</a>
+        <p class="muted" style="font-size:18px;max-width:46ch">Покажем шаблонную квартиру, двор и подъезд. Экскурсия занимает около часа.</p>
+        <a class="btn" href="contacts.html" style="background:var(--white);color:var(--blue)">Записаться на показ</a>
       </div>
     </div>
   </section>
