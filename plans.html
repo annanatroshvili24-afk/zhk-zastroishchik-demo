@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Планировки и цены - ЖК «Название», демо</title>
+<title>Планировки и цены – ЖК «Чертёж», демо</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,14 +14,14 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html">ЖК «Название» <span>[Застройщик]</span></a>
+    <a class="logo" href="index.html">ЖК «Чертёж» <span>демо-проект</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="about.html">О проекте</a>
       <a href="plans.html" aria-current="page">Планировки и цены</a>
       <a href="progress.html">Строительство</a>
       <a href="contacts.html">Контакты</a>
     </nav>
-    <a class="phone" href="tel:+70000000000">[телефон]</a>
+    <a class="phone" href="contacts.html">Отдел продаж</a>
   </div>
 </header>
 
@@ -29,67 +29,54 @@
   <section style="padding-bottom:0">
     <div class="wrap">
       <p class="label">Планировки и цены</p>
-      <h1 class="sec-title" style="font-size:clamp(46px,7vw,112px);max-width:12ch;font-weight:300">Выберите квартиру по чертежу</h1>
-      <p class="muted" style="font-size:18px;max-width:52ch;margin-top:28px">Цены и наличие на [дата]. Схемы условные, точные размеры указаны в договоре.</p>
+      <h1 class="sec-title" style="font-size:clamp(46px,7vw,112px);max-width:12ch;font-weight:300">Квартиры в чертежах</h1>
+      <p class="muted" style="font-size:18px;max-width:52ch;margin-top:28px">Примеры планировок: у каждой квартиры чертёж с размерами. Схемы и цены условные, точные размеры – в договоре.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Тип квартир">
-        <button type="button" aria-pressed="true" data-filter="all">Все</button>
-        <button type="button" aria-pressed="false" data-filter="studio">Студии</button>
-        <button type="button" aria-pressed="false" data-filter="one">Однокомнатные</button>
-        <button type="button" aria-pressed="false" data-filter="two">Двухкомнатные</button>
-      </div>
-
       <div class="plans">
         <article class="plan" data-type="studio">
           <svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#0E1116" stroke-width="2"><rect x="20" y="20" width="200" height="140"/><path d="M130 20v90H20"/></g><g fill="none" stroke="#1D3A7A" stroke-width="1"><path d="M20 10h200M20 4v12M220 4v12"/></g><text x="120" y="6" font-family="Onest,sans-serif" font-size="11" fill="#1D3A7A" text-anchor="middle">9,4 м</text></svg>
-          <p class="status">В продаже</p>
           <h3>Студия 24 м²</h3>
           <p class="meta">24,1 м² · 3 этаж · две стороны</p>
-          <p class="price">[цена] ₽</p>
+          <p class="price">от 3,9 млн ₽</p>
         </article>
 
         <article class="plan" data-type="studio">
           <svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#0E1116" stroke-width="2"><rect x="20" y="20" width="200" height="140"/><path d="M90 20v140M90 90h130"/></g><g fill="none" stroke="#1D3A7A" stroke-width="1"><path d="M20 10h200M20 4v12M220 4v12"/></g><text x="120" y="6" font-family="Onest,sans-serif" font-size="11" fill="#1D3A7A" text-anchor="middle">9,4 м</text></svg>
-          <p class="status">Бронь</p>
           <h3>Студия 27 м²</h3>
           <p class="meta">27,4 м² · 5 этаж · угловая</p>
-          <p class="price">[цена] ₽</p>
+          <p class="price">от 4,3 млн ₽</p>
         </article>
 
         <article class="plan" data-type="one">
           <svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#0E1116" stroke-width="2"><rect x="20" y="20" width="200" height="140"/><path d="M20 90h110v70M130 20v70h90"/></g><g fill="none" stroke="#1D3A7A" stroke-width="1"><path d="M20 10h200M20 4v12M220 4v12"/></g><text x="120" y="6" font-family="Onest,sans-serif" font-size="11" fill="#1D3A7A" text-anchor="middle">10,2 м</text></svg>
-          <p class="status">В продаже</p>
           <h3>1-комн. 38 м²</h3>
           <p class="meta">38,2 м² · 4 этаж · две стороны</p>
-          <p class="price">[цена] ₽</p>
+          <p class="price">от 5,8 млн ₽</p>
         </article>
 
-        <article class="plan is-sold" data-type="one">
-          <svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#5C6470" stroke-width="2"><rect x="20" y="20" width="200" height="140"/><path d="M20 60h90v100M110 20v40h110"/></g><g fill="none" stroke="#1D3A7A" stroke-width="1"><path d="M20 10h200M20 4v12M220 4v12"/></g><text x="120" y="6" font-family="Onest,sans-serif" font-size="11" fill="#1D3A7A" text-anchor="middle">11,1 м</text></svg>
-          <p class="status">Продано</p>
+        <article class="plan" data-type="one">
+          <svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#0E1116" stroke-width="2"><rect x="20" y="20" width="200" height="140"/><path d="M20 60h90v100M110 20v40h110"/></g><g fill="none" stroke="#1D3A7A" stroke-width="1"><path d="M20 10h200M20 4v12M220 4v12"/></g><text x="120" y="6" font-family="Onest,sans-serif" font-size="11" fill="#1D3A7A" text-anchor="middle">11,1 м</text></svg>
           <h3>1-комн. 46 м²</h3>
           <p class="meta">46,0 м² · 10 этаж · две стороны</p>
-          <p class="price">Продано</p>
+          <p class="price">от 6,9 млн ₽</p>
         </article>
 
         <article class="plan" data-type="two">
           <svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#0E1116" stroke-width="2"><rect x="20" y="20" width="200" height="140"/><path d="M80 20v70H20M80 90v70M160 20v140"/></g><g fill="none" stroke="#1D3A7A" stroke-width="1"><path d="M20 10h200M20 4v12M220 4v12"/></g><text x="120" y="6" font-family="Onest,sans-serif" font-size="11" fill="#1D3A7A" text-anchor="middle">12,3 м</text></svg>
-          <p class="status">В продаже</p>
           <h3>2-комн. 58 м²</h3>
           <p class="meta">58,3 м² · 6 этаж · три стороны</p>
-          <p class="price">[цена] ₽</p>
+          <p class="price">от 8,4 млн ₽</p>
         </article>
 
         <article class="plan" data-type="two">
           <svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#0E1116" stroke-width="2"><rect x="20" y="20" width="200" height="140"/><path d="M20 110h120v50M140 20v90h80"/></g><g fill="none" stroke="#1D3A7A" stroke-width="1"><path d="M20 10h200M20 4v12M220 4v12"/></g><text x="120" y="6" font-family="Onest,sans-serif" font-size="11" fill="#1D3A7A" text-anchor="middle">12,3 м</text></svg>
-          <p class="status">Бронь</p>
           <h3>2-комн. 65 м²</h3>
           <p class="meta">64,9 м² · 9 этаж · две стороны</p>
-          <p class="price">[цена] ₽</p>
+          <p class="price">от 9,2 млн ₽</p>
         </article>
       </div>
     </div>
@@ -105,7 +92,7 @@
         <li><span>Выбираете квартиру на сайте или на показе</span><span>день 1</span></li>
         <li><span>Бронируем на 3 дня, без предоплаты</span><span>день 1</span></li>
         <li><span>Подписываем договор и вносим первый платеж</span><span>неделя 1</span></li>
-        <li><span>Получаете ключи после сдачи дома</span><span>[квартал, год]</span></li>
+        <li><span>Получаете ключи после сдачи дома</span><span>IV квартал 2027</span></li>
       </ul>
     </div>
   </section>
@@ -113,19 +100,9 @@
 
 <footer>
   <div class="wrap">
-    <span>[Застройщик], [год]. Демо-макет, все данные условные.</span>
+    <span>ЖК «Чертёж» – демо-макет сайта застройщика, 2026. Название, цифры и цены условные.</span>
     <a href="contacts.html">Контакты</a>
   </div>
 </footer>
-
-<script>
-  const buttons = document.querySelectorAll('[data-filter]');
-  const cards = document.querySelectorAll('.plan');
-  buttons.forEach(btn => btn.addEventListener('click', () => {
-    const f = btn.dataset.filter;
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    cards.forEach(card => { card.hidden = !(f === 'all' || card.dataset.type === f); });
-  }));
-</script>
 </body>
 </html>
