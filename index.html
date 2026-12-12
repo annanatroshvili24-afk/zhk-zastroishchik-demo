@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЖК «Название» - застройщик, демо</title>
+<meta name="description" content="Демо мини-сайта застройщика жилых комплексов: о проекте, планировки и цены, ход строительства, контакты.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F0E6;
+  --forest:#1E3A2F;
+  --brick:#B4532E;
+  --ink:#1C1C1A;
+  --stone:#6E6A5E;
+  --rule:#D5CFBF;
+  --pad:clamp(16px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:300;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Unbounded",system-ui,sans-serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:"Unbounded",sans-serif;font-size:15px;text-decoration:none;color:var(--forest)}
+.nav{display:flex;gap:22px;font-size:15px}
+.nav a{text-decoration:none;color:var(--stone)}
+.nav a:hover{color:var(--forest)}
+.call{font-size:15px;text-decoration:none;color:var(--forest);font-weight:500;white-space:nowrap}
+
+/* hero */
+.hero{background:var(--forest);color:var(--paper);padding:clamp(56px,11vw,130px) 0}
+.hero h1{font-size:clamp(30px,5.4vw,64px);max-width:14ch}
+.hero p{max-width:46ch;margin:28px 0 0;font-size:clamp(17px,1.6vw,20px);color:#D9D6C8}
+.hero .meta{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #3F5C4F;max-width:760px}
+.hero .meta div{padding:18px 18px 0 0}
+.hero .meta b{display:block;font-family:"Unbounded",sans-serif;font-weight:400;font-size:clamp(20px,2.6vw,30px);color:#F2C9A8}
+.hero .meta span{font-size:14px;color:#B9C3B9}
+.btn{display:inline-block;margin-top:40px;padding:15px 26px;background:var(--brick);color:#fff;text-decoration:none;font-weight:500;font-size:16px}
+.btn:hover{background:#9C4524}
+
+/* sections */
+section{padding:clamp(56px,9vw,112px) 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.lead{font-family:"Unbounded",sans-serif;font-size:clamp(22px,3vw,34px);max-width:24ch}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.about p{margin:0 0 18px}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.facts li span:first-child{color:var(--stone)}
+
+/* plans */
+.plans-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:inherit;font-size:15px;padding:10px 16px;border:1px solid var(--forest);background:transparent;color:var(--forest);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--forest);color:var(--paper)}
+.plan-table{width:100%;border-collapse:collapse;font-size:16px}
+.plan-table th,.plan-table td{text-align:left;padding:18px 12px 18px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.plan-table th{font-weight:400;color:var(--stone);font-size:14px}
+.plan-table td:last-child,.plan-table th:last-child{text-align:right;padding-right:0}
+.price{font-family:"Unbounded",sans-serif;font-size:17px;color:var(--forest)}
+.status{font-size:14px;color:var(--stone)}
+.note{margin-top:20px;font-size:14px;color:var(--stone)}
+
+/* progress */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:2px solid var(--forest)}
+.steps div{padding:22px 20px 0 0}
+.steps div:nth-child(2) b{color:var(--brick)}
+.steps b{display:block;font-family:"Unbounded",sans-serif;font-weight:400;font-size:16px;margin-bottom:10px}
+.steps span{font-size:15px;color:var(--stone)}
+.done{color:var(--forest)!important}
+
+/* contacts */
+.contacts{background:var(--ink);color:var(--paper)}
+.contacts .lead{color:var(--paper)}
+.contacts dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin:48px 0 0}
+.contacts dt{font-size:14px;color:#A9A593}
+.contacts dd{margin:4px 0 0;font-size:19px}
+.contacts a{text-decoration:none;border-bottom:1px solid #6E6A5E}
+
+footer{padding:28px 0;font-size:14px;color:var(--stone);background:var(--ink);color:#8C8876}
+
+/* page-load moment */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero p,.hero .meta,.hero .btn{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero p{animation-delay:.1s}.hero .meta{animation-delay:.2s}.hero .btn{animation-delay:.3s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+/* phone */
+@media (max-width:820px){
+  .nav{display:none}
+  .about{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps div{padding-bottom:24px}
+  .contacts dl{grid-template-columns:1fr}
+  .hero .meta{grid-template-columns:1fr}
+  .hero .meta div{padding-bottom:16px}
+  .plan-table thead{display:none}
+  .plan-table,.plan-table tbody,.plan-table tr,.plan-table td{display:block;width:100%}
+  .plan-table tr{border-bottom:1px solid var(--rule);padding:14px 0}
+  .plan-table td{border:0;padding:4px 0;text-align:left!important}
+  .plan-table td::before{content:attr(data-label);display:block;font-size:13px;color:var(--stone)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">ЖК «Название»</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#about">О проекте</a>
+      <a href="#plans">Планировки и цены</a>
+      <a href="#progress">Ход строительства</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="call" href="#contacts">Записаться на показ</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Квартиры в районе, где уже есть школа и парк</h1>
+      <p>Жилой комплекс из [количество] домов на [район]. Сдача [квартал, год]. Выбирайте планировку, смотрите, как идет строительство, и приходите на показ.</p>
+      <div class="meta">
+        <div><b>[количество] домов</b><span>в комплексе</span></div>
+        <div><b>от [цена] ₽</b><span>за квадратный метр</span></div>
+        <div><b>[квартал, год]</b><span>срок сдачи</span></div>
+      </div>
+      <a class="btn" href="#plans">Смотреть планировки</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 class="lead">Дом рассчитан на жизнь в одном районе, а не на один квартал продаж</h2>
+      </div>
+      <div>
+        <p>[Застройщик] строит жилье с [год] года. Здесь мы продумали двор, парковку и подъезды так, чтобы жить было удобно каждый день.</p>
+        <p>Квартиры от студий до трехкомнатных. Во всех окна на две стороны, санузлы с вентиляцией, чистовая отделка по выбору.</p>
+        <ul class="facts">
+          <li><span>Этажность</span><span>[этажей]</span></li>
+          <li><span>Паркинг</span><span>подземный, [мест]</span></li>
+          <li><span>Двор</span><span>закрытый, с детской площадкой</span></li>
+          <li><span>Ипотека</span><span>[банки-партнеры]</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="plans-head">
+        <h2 class="lead">Планировки и цены</h2>
+        <div class="tabs" role="tablist" aria-label="Тип квартир">
+          <button role="tab" aria-selected="true" data-tab="studio">Студии</button>
+          <button role="tab" aria-selected="false" data-tab="one">1-комнатные</button>
+          <button role="tab" aria-selected="false" data-tab="two">2-комнатные</button>
+        </div>
+      </div>
+
+      <table class="plan-table" id="plan-table">
+        <thead>
+          <tr><th>Квартира</th><th>Площадь</th><th>Этаж</th><th>Статус</th><th>Цена</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="note">Цены и наличие квартир на [дата]. Уточняйте в отделе продаж: [телефон].</p>
+    </div>
+  </section>
+
+  <section id="progress">
+    <div class="wrap">
+      <h2 class="lead">Ход строительства</h2>
+      <p style="max-width:52ch;margin-top:20px">Строим по этапам. Каждый этап можно увидеть на объекте, по фото и видео с [месяц, год].</p>
+      <div class="steps">
+        <div class="done"><b>Фундамент</b><span>Выполнен</span></div>
+        <div><b>Каркас</b><span>Идет сейчас, [процент]%</span></div>
+        <div><b>Инженерия</b><span>Скоро</span></div>
+        <div><b>Отделка и сдача</b><span>[квартал, год]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="contacts">
+    <div class="wrap">
+      <h2 class="lead">Приезжайте посмотреть квартиру</h2>
+      <dl>
+        <div><dt>Отдел продаж</dt><dd><a href="tel:+70000000000">[телефон]</a></dd></div>
+        <div><dt>Почта</dt><dd><a href="mailto:[почта]">[почта]</a></dd></div>
+        <div><dt>Адрес офиса</dt><dd>[город, улица, дом]</dd></div>
+        <div><dt>Часы работы</dt><dd>[дни и время]</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">[Застройщик], [год]. Демо-макет, данные условные.</div>
+</footer>
+
+<script>
+  const plans = {
+    studio: [
+      ['Студия 24 м²', '24,1', '3', 'В продаже', '[цена] ₽'],
+      ['Студия 27 м²', '27,4', '5', 'Бронь', '[цена] ₽'],
+      ['Студия 31 м²', '31,0', '8', 'В продаже', '[цена] ₽']
+    ],
+    one: [
+      ['1-комн. 38 м²', '38,2', '4', 'В продаже', '[цена] ₽'],
+      ['1-комн. 42 м²', '42,6', '7', 'В продаже', '[цена] ₽'],
+      ['1-комн. 46 м²', '46,0', '10', 'Продано', '-']
+    ],
+    two: [
+      ['2-комн. 58 м²', '58,3', '6', 'В продаже', '[цена] ₽'],
+      ['2-комн. 64 м²', '64,9', '9', 'Бронь', '[цена] ₽']
+    ]
+  };
+  const labels = ['Квартира', 'Площадь, м²', 'Этаж', 'Статус', 'Цена'];
+  const tbody = document.querySelector('#plan-table tbody');
+  const tabs = document.querySelectorAll('[role="tab"]');
+
+  function render(key) {
+    tbody.innerHTML = '';
+    plans[key].forEach(row => {
+      const tr = document.createElement('tr');
+      row.forEach((cell, i) => {
+        const td = document.createElement('td');
+        td.textContent = cell;
+        td.setAttribute('data-label', labels[i]);
+        if (i === 4) td.className = 'price';
+        if (i === 3) td.className = 'status';
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+    tab.setAttribute('aria-selected', 'true');
+    render(tab.dataset.tab);
+  }));
+
+  render('studio');
+</script>
+</body>
+</html>
